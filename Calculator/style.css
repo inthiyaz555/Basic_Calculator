@@ -1,0 +1,138 @@
+/* Simple Responsive Calculator Styles */
+
+/* Light theme colors (default) */
+:root,
+[data-bs-theme="light"] {
+  --page-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --display-bg: #f8fafc;
+  --display-border: #e2e8f0;
+  --num-bg: #ffffff;
+  --num-hover: #f1f5f9;
+  --num-border: #e2e8f0;
+  --action-bg: #e2e8f0;
+  --action-hover: #cbd5e1;
+  --action-text: #1e293b;
+  --op-bg: #e0e7ff;
+  --op-hover: #c7d2fe;
+  --op-text: #2563eb;
+  --equals-bg: #2563eb;
+  --equals-hover: #1d4ed8;
+}
+
+/* Dark theme colors */
+[data-bs-theme="dark"] {
+  --page-bg: #0f172a;
+  --card-bg: #1e293b;
+  --display-bg: #0f172a;
+  --display-border: #334155;
+  --num-bg: #334155;
+  --num-hover: #475569;
+  --num-border: transparent;
+  --action-bg: #475569;
+  --action-hover: #64748b;
+  --action-text: #f8fafc;
+  --op-bg: rgba(59, 130, 246, 0.22);
+  --op-hover: rgba(59, 130, 246, 0.35);
+  --op-text: #60a5fa;
+  --equals-bg: #3b82f6;
+  --equals-hover: #2563eb;
+}
+
+body {
+  background-color: var(--page-bg);
+  transition: background-color 0.2s ease;
+}
+
+/* Calculator container card */
+.calculator-card {
+  background-color: var(--card-bg);
+  border-radius: 1.25rem;
+}
+
+/* Display screen */
+.calculator-display {
+  background-color: var(--display-bg);
+  border: 1px solid var(--display-border);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.previous-display {
+  min-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.current-display {
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.calc-btn {
+  height: 60px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  border-radius: 0.75rem;
+  border: none;
+  transition: background-color 0.12s ease, transform 0.08s ease;
+}
+
+.calc-btn:active {
+  transform: scale(0.95);
+}
+
+.btn-number {
+  background-color: var(--num-bg);
+  border: 1px solid var(--num-border);
+}
+
+.btn-number:hover {
+  background-color: var(--num-hover);
+}
+
+.btn-action {
+  background-color: var(--action-bg);
+  color: var(--action-text);
+  font-size: 1.05rem;
+}
+
+.btn-action:hover {
+  background-color: var(--action-hover);
+  color: var(--action-text);
+}
+
+.btn-operator {
+  background-color: var(--op-bg);
+  color: var(--op-text);
+  font-size: 1.4rem;
+}
+
+.btn-operator:hover {
+  background-color: var(--op-hover);
+  color: var(--op-text);
+}
+
+.btn-equals {
+  background-color: var(--equals-bg);
+  color: #ffffff;
+  font-size: 1.4rem;
+}
+
+.btn-equals:hover {
+  background-color: var(--equals-hover);
+  color: #ffffff;
+}
+
+/* Slightly shorter buttons on very small phones */
+@media (max-width: 575.98px) {
+  .calc-btn {
+    height: 54px;
+    font-size: 1.15rem;
+  }
+}
